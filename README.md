@@ -58,6 +58,8 @@ python -m peerdas summary $log.FullName
 
 ## 四机部署
 
+先查看 [A 的四机分工、联调时间和版本记录](docs/integration.md)。正式批次由 M4 使用 `sample --formal`，会先检查三台服务并保存与本次日志对应的健康快照。普通 `sample` 和 `demo` 继续用于联通、试跑和停机演练。
+
 四台电脑使用同一提交版本，在可信且可相互访问的实验局域网内运行。端口只对本组设备开放，不向公网转发。HTTP 明文，写入密钥仅防止误发布，读取无认证。只使用合成数据和临时密钥。
 
 | 机器 | 程序 | 地址示例 | 保管量 |
@@ -136,14 +138,16 @@ python -m peerdas sample --config config.local.json --scenario lan --strategy 50
 
 在 M4 运行。先执行一批并查看耗时，再安排全部 36 批共 3600 轮。每批独立冷启动，依次轮换四种策略的执行顺序。固定发布同一个 1 Blob 样本。重跑批次另存目录，每批保留运行时间、机器数、代码提交号和异常备注。
 
+下面的手动循环每批都检查 P0/P1/P2 是否在线、身份相符、同一区块且列数为 85/86/85。预检失败时该批不会发起采样。通过后日志在 `runs/formal/logs/`，快照在 `runs/formal/health/`。若日志区块与预检不符，保留原日志排查，不生成通过快照。此循环不生成批次索引，也不负责断点续跑，相关工作见 [#34](https://github.com/weisi9188-dot/BlockChain_Project/issues/34)。
+
 ```powershell
 $policies = @('50','70','100','adaptive')
 $offset = 0
-foreach ($scene in @('stable','jitter','mixed')) {
+foreach ($scene in @('mixed','stable','jitter')) {
     foreach ($seed in @(101,202,303)) {
         foreach ($i in 0..3) {
             $policy = $policies[($i + $offset) % 4]
-            python -m peerdas sample --config config.local.json --scenario $scene --strategy $policy --rounds 100 --seed $seed --deadline 180 --out runs/formal
+            python -m peerdas sample --formal --config config.local.json --scenario $scene --strategy $policy --rounds 100 --seed $seed --deadline 180 --out runs/formal
             if ($LASTEXITCODE -ne 0) { throw '检查服务和日志后再继续' }
         }
         $offset++
