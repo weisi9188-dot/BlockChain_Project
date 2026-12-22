@@ -4,7 +4,32 @@
 
 研究问题：对同一组 8 个目标列，节点应在何时向第二个保管方请求同一列？比较不同等待策略的按时取齐率、平均请求数和延迟。先用单机联调，再用 4 台笔记本测量实际 HTTP 取列过程。
 
-[十人开发分工](docs/team.md) · [四机部署](#四机部署) · [实验与指标](#实验与指标)
+[快速开始](#快速开始) · [四机部署](#四机部署) · [实验与指标](#实验与指标) · [开发规范](AGENTS.md) · [接口约定](docs/interfaces.md) · [分工与排期](docs/team.md)
+
+## 成员与 AI 从这里开始
+
+先在下表点开自己的**成员指令**，再选一个子 Issue。每人的四项按执行顺序排列，第 4 项通常跨第 4、5 天。[五天里程碑](https://github.com/weisi9188-dot/BlockChain_Project/milestone/1) 汇总全组进度。离线时个人文件内也能查看操作步骤、验收条件和接收人。
+
+| 成员指令 | 父任务 | 四个子 Issue |
+|---|---|---|
+| [A · 集成与版本冻结](docs/ai/A.md) | [#2](https://github.com/weisi9188-dot/BlockChain_Project/issues/2) | [#12](https://github.com/weisi9188-dot/BlockChain_Project/issues/12) · [#13](https://github.com/weisi9188-dot/BlockChain_Project/issues/13) · [#14](https://github.com/weisi9188-dot/BlockChain_Project/issues/14) · [#15](https://github.com/weisi9188-dot/BlockChain_Project/issues/15) |
+| [B · 分发与载荷对照](docs/ai/B.md) | [#3](https://github.com/weisi9188-dot/BlockChain_Project/issues/3) | [#16](https://github.com/weisi9188-dot/BlockChain_Project/issues/16) · [#17](https://github.com/weisi9188-dot/BlockChain_Project/issues/17) · [#18](https://github.com/weisi9188-dot/BlockChain_Project/issues/18) · [#19](https://github.com/weisi9188-dot/BlockChain_Project/issues/19) |
+| [C · 编码与恢复](docs/ai/C.md) | [#4](https://github.com/weisi9188-dot/BlockChain_Project/issues/4) | [#20](https://github.com/weisi9188-dot/BlockChain_Project/issues/20) · [#21](https://github.com/weisi9188-dot/BlockChain_Project/issues/21) · [#22](https://github.com/weisi9188-dot/BlockChain_Project/issues/22) · [#23](https://github.com/weisi9188-dot/BlockChain_Project/issues/23) |
+| [D · 校验与异常样本](docs/ai/D.md) | [#5](https://github.com/weisi9188-dot/BlockChain_Project/issues/5) | [#24](https://github.com/weisi9188-dot/BlockChain_Project/issues/24) · [#25](https://github.com/weisi9188-dot/BlockChain_Project/issues/25) · [#26](https://github.com/weisi9188-dot/BlockChain_Project/issues/26) · [#27](https://github.com/weisi9188-dot/BlockChain_Project/issues/27) |
+| [E · 网络与故障演练](docs/ai/E.md) | [#6](https://github.com/weisi9188-dot/BlockChain_Project/issues/6) | [#28](https://github.com/weisi9188-dot/BlockChain_Project/issues/28) · [#29](https://github.com/weisi9188-dot/BlockChain_Project/issues/29) · [#30](https://github.com/weisi9188-dot/BlockChain_Project/issues/30) · [#31](https://github.com/weisi9188-dot/BlockChain_Project/issues/31) |
+| [F · 采样与批处理](docs/ai/F.md) | [#7](https://github.com/weisi9188-dot/BlockChain_Project/issues/7) | [#32](https://github.com/weisi9188-dot/BlockChain_Project/issues/32) · [#33](https://github.com/weisi9188-dot/BlockChain_Project/issues/33) · [#34](https://github.com/weisi9188-dot/BlockChain_Project/issues/34) · [#35](https://github.com/weisi9188-dot/BlockChain_Project/issues/35) |
+| [G · 等待策略与消融](docs/ai/G.md) | [#8](https://github.com/weisi9188-dot/BlockChain_Project/issues/8) | [#36](https://github.com/weisi9188-dot/BlockChain_Project/issues/36) · [#37](https://github.com/weisi9188-dot/BlockChain_Project/issues/37) · [#38](https://github.com/weisi9188-dot/BlockChain_Project/issues/38) · [#39](https://github.com/weisi9188-dot/BlockChain_Project/issues/39) |
+| [H · 统计与绘图](docs/ai/H.md) | [#9](https://github.com/weisi9188-dot/BlockChain_Project/issues/9) | [#40](https://github.com/weisi9188-dot/BlockChain_Project/issues/40) · [#41](https://github.com/weisi9188-dot/BlockChain_Project/issues/41) · [#42](https://github.com/weisi9188-dot/BlockChain_Project/issues/42) · [#43](https://github.com/weisi9188-dot/BlockChain_Project/issues/43) |
+| [I · 离线可视化](docs/ai/I.md) | [#10](https://github.com/weisi9188-dot/BlockChain_Project/issues/10) | [#44](https://github.com/weisi9188-dot/BlockChain_Project/issues/44) · [#45](https://github.com/weisi9188-dot/BlockChain_Project/issues/45) · [#46](https://github.com/weisi9188-dot/BlockChain_Project/issues/46) · [#47](https://github.com/weisi9188-dot/BlockChain_Project/issues/47) |
+| [J · 独立复现与验收](docs/ai/J.md) | [#11](https://github.com/weisi9188-dot/BlockChain_Project/issues/11) | [#48](https://github.com/weisi9188-dot/BlockChain_Project/issues/48) · [#49](https://github.com/weisi9188-dot/BlockChain_Project/issues/49) · [#50](https://github.com/weisi9188-dot/BlockChain_Project/issues/50) · [#51](https://github.com/weisi9188-dot/BlockChain_Project/issues/51) |
+
+在本地仓库打开编程助手，把下例中的成员字母、文件名和任务号换成自己的。若助手无法访问 GitHub，直接提供对应的个人文件和相关源码。
+
+> 我是成员 F，本次只做 #32。请先读 AGENTS.md、docs/ai/F.md、docs/interfaces.md 的日志章节和 README。核对当前代码，完成该任务并实际运行测试。列出修改、结果、交付文件和还需他人配合的步骤。没有实测的数据标为未测。
+
+- [AGENTS.md](AGENTS.md) 列出模块负责人、建议分支、提交范围和交接模板。新任务先检查本地改动，已有工作沿用原分支。
+- [docs/interfaces.md](docs/interfaces.md) 区分已实现接口与待开发约定。A、E、F、I 先核对[健康快照](docs/interfaces.md#health)，F、G、H、I 核对[采样日志](docs/interfaces.md#rounds)，F、H、J 核对[批次索引](docs/interfaces.md#batch)。
+- 实验 E1–E5 依次指载荷、概率、恢复、策略和停机实验。沟通任务时使用 GitHub 的 #编号，避免和成员 E 的任务编号混淆。
 
 ## 当前能力
 
