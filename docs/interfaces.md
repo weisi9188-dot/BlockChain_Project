@@ -51,9 +51,25 @@
 <a name="health"></a>
 ## 3. 正式检查与快照
 
-**现有** · `python -m peerdas health --config config.local.json` 逐个打印服务对象或不可达提示。`sampler.run` 读取首个可达清单。二者均未实现正式批处理的一致性检查。
+**现有** · `python -m peerdas health --config config.local.json` 逐个打印服务对象或不可达提示。`sampler.run` 读取首个可达清单。正式采样使用 `sample --formal`，由 CLI 在调用 `run` 前执行检查。直接调用 `run` 时须在正式批处理入口显式检查。
 
-**待实现** · A #13、E #29–31、F #34、I #46–47。A 在 `peerdas/__main__.py` 提供可导入的 `check_ready(peers) -> dict`，接收地址字典。成功返回下例中的 `peers` 对象，以节点名为键，不包含地址。检查三者均可达、回报身份与键一致、`block_id` 非空且相同、列数按 P0/P1/P2 为 85/86/85。失败抛 `ValueError`，指出节点和原因，不打印密钥或实际地址。`check_ready` 不改变现有 `health` 命令的输出。F 只在正式批次前强制调用，记录后再对照日志所用区块。故障演练和单机 demo 保留独立入口。
+**已实现 · A #13**　[命令入口](../peerdas/__main__.py) 提供可导入的 `check_ready(peers) -> dict`，接收地址字典。成功返回下例中的 `peers` 对象，以节点名为键，不包含地址。检查三者均可达、回报身份与键一致、`block_id` 非空且相同、列数按 P0/P1/P2 为 85/86/85。失败抛 `ValueError`，指出节点和原因，不打印密钥或实际地址。原 `health`、故障演练和单机 demo 不变。
+
+F 的单批调用示例如下。传入 `logs/` 下的日志路径，`save_health` 核对每行区块与运行编号后在同级的 `health/` 写入 `all_up` 快照。检查失败须停止当前批次，不能以旧快照代替。此命令本身不证明四台物理机到齐。
+
+```python
+from peerdas.__main__ import check_ready, save_health
+from peerdas.sampler import run
+from peerdas.topology import load_peers
+
+peers = load_peers("config.local.json")
+states = check_ready(peers)
+log = run(peers, out="runs/formal/logs", scenario="mixed", strategy="adaptive",
+          seed=101, node_id=7594, rounds=100, deadline=180)
+health_file = save_health(log, states)
+```
+
+**待联调 · E #29–31、F #34、I #46–47**　故障阶段单独采集，不调用要求全部在线的正式入口。
 
 E 记录采样前状态，F 从该批 JSONL 的第一条记录取完整 `run_id`，合成对应的 `health/<run_id>.json`。下例为格式示意，区块标识仅为占位值。
 
@@ -132,7 +148,7 @@ python -m peerdas summary $log.FullName
 <a name="batch"></a>
 ## 6. 批次索引与断点续跑
 
-**待实现** · F #34–35 写 `experiments/batch.py`，H #42 用 `experiments/aggregate.py` 读取，J #50–51 独立复核。以一次冻结版本的实验目录为单位，`index.jsonl` 每次运行一行，`logs/` 放逐轮文件，`health/` 放对应快照。相对路径从索引所在目录解析，使用斜杠，拒绝绝对路径和跳出目录的引用。现有 `demo` 或单批 `sample` 只生成日志，不自动生成索引。
+**待实现** · F #34–35 写 `experiments/batch.py`，H #42 用 `experiments/aggregate.py` 读取，J #50–51 独立复核。以一次冻结版本的实验目录为单位，`index.jsonl` 每次运行一行，`logs/` 放逐轮文件，`health/` 放对应快照。相对路径从索引所在目录解析，使用斜杠，拒绝绝对路径和跳出目录的引用。现有 `demo` 或普通 `sample` 只生成日志，`sample --formal` 另存快照。三者都不自动生成索引。
 
 下面为与第 3 节快照配套的**故障样例**。版本和标识符为占位值。这行不能纳入正式统计。
 

@@ -1,6 +1,8 @@
 """Run from repository root with python -m peerdas --help."""
 import argparse
 import json
+import re
+from pathlib import Path
 from urllib.error import HTTPError
 
 from .analysis import summarize
@@ -13,6 +15,62 @@ from .topology import load_peers, PEERS
 
 def show(data):
     print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+def check_ready(peers: dict[str, str]) -> dict:
+    """Check all stores before a formal batch. Never copy addresses into snapshots."""
+    snapshot = {}
+    groups = {}
+    for peer, expected in (("P0", 85), ("P1", 86), ("P2", 85)):
+        address = peers.get(peer)
+        if not address:
+            raise ValueError(f"{peer} missing configuration")
+        try:
+            info = json.loads(request(address + "/health"))
+        except HTTPError as exc:
+            exc.close()
+            raise ValueError(f"{peer} health HTTP {exc.code}") from None
+        except OSError:
+            raise ValueError(f"{peer} unavailable") from None
+        except ValueError:
+            raise ValueError(f"{peer} invalid health response") from None
+        if not isinstance(info, dict) or info.get("peer") != peer:
+            raise ValueError(f"{peer} invalid health response or peer mismatch")
+        block = info.get("block_id")
+        if not isinstance(block, str) or not block.strip():
+            raise ValueError(f"{peer} missing block_id, publish first")
+        if type(info.get("count")) is not int or info["count"] != expected:
+            raise ValueError(f"{peer} wrong column count, expected {expected}")
+        groups.setdefault(block, []).append(peer)
+        snapshot[peer] = {"online": True, "count": expected, "block_id": block}
+    if len(groups) != 1:
+        names = " vs ".join("/".join(group) for group in groups.values())
+        raise ValueError(f"block_id mismatch between {names}")
+    return snapshot
+
+
+def save_health(log_path: Path, snapshot: dict) -> Path:
+    """Bind the preflight snapshot to the completed run, rejecting a changed block."""
+    run_id = None
+    with log_path.open(encoding="utf-8") as log:
+        for line in log:
+            row = json.loads(line)
+            if row.get("block_id") != snapshot["P0"]["block_id"]:
+                raise ValueError("block_id changed after health check, exclude this batch")
+            if run_id is None:
+                run_id = row.get("run_id")
+                if not isinstance(run_id, str) or not re.fullmatch("[0-9a-f]{32}", run_id):
+                    raise ValueError("invalid run_id")
+            elif row.get("run_id") != run_id:
+                raise ValueError("mixed run IDs")
+    if run_id is None:
+        raise ValueError("empty sample log")
+    record = dict(schema_version=1, run_id=run_id, stage="all_up", peers=snapshot)
+    path = log_path.parent.parent / "health" / (run_id + ".json")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as out:
+        json.dump(record, out, indent=2)
+    return path
 
 
 def main():
@@ -28,6 +86,9 @@ def main():
             p.add_argument("--port", type=int)
         if cmd == "summary":
             p.add_argument("path")
+        if cmd == "sample":
+            p.add_argument("--formal", action="store_true",
+                           help="require three consistent stores; write logs/ and health/ under --out")
         if cmd in ("demo", "publish"):
             p.add_argument("--blobs", type=int, default=1)
             p.add_argument("--block-seed", type=int, default=7594)
@@ -42,9 +103,15 @@ def main():
     args = parser.parse_args()
 
     def sample(peers):
-        path = run(peers, args.out, args.strategy, args.scenario, args.rounds,
+        formal = args.command == "sample" and args.formal
+        snapshot = check_ready(peers) if formal else None
+        out = Path(args.out) / "logs" if formal else args.out
+        path = run(peers, out, args.strategy, args.scenario, args.rounds,
                    args.deadline, args.node_id, args.seed)
-        show(summarize(path))
+        result = summarize(path)
+        if formal:
+            result["health_file"] = str(save_health(path, snapshot))
+        show(result)
 
     if args.command == "demo":
         with local_stores() as peers:
