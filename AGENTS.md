@@ -15,16 +15,16 @@
 
 | 成员与分支 | 主责范围 | 交付对象与内容 | 验收 |
 |---|---|---|---|
-| [A](docs/ai/A.md) · `codex/member-a-integration` | `peerdas/__main__.py`、配置模板、README、集成文档 | 给 F 正式检查函数，给全员版本表，给 J 交付包 | J |
-| [B](docs/ai/B.md) · `codex/member-b-payload` | `publisher.py`、`experiments/payload.py` | 给 C、D 区块样例，给 H 载荷表 | H |
-| [C](docs/ai/C.md) · `codex/member-c-codec` | `coding.py`、`experiments/recovery.py` | 给 B、D 编码接口，给 J 恢复证据 | B |
-| [D](docs/ai/D.md) · `codex/member-d-verification` | `verify.py`、校验测试与说明 | 给 E、F 校验样例和失败预期 | F |
-| [E](docs/ai/E.md) · `codex/member-e-network` | `network.py`、网络部署说明 | 给 A、F、I 服务状态和停机阶段 | A |
-| [F](docs/ai/F.md) · `codex/member-f-sampler` | `sampler.py`、`experiments/batch.py` | 给 G、H、I 日志，给 H、J 批次索引 | H |
-| [G](docs/ai/G.md) · `codex/member-g-strategy` | `strategy.py`、策略测试与说明 | 给 E、F 延时表，给 H 窗口对照 | F |
-| [H](docs/ai/H.md) · `codex/member-h-analysis` | `analysis.py`、`experiments/probability.py`、`experiments/aggregate.py` | 给 I 指标定义，给 A、J 图表与复算命令 | J |
-| [I](docs/ai/I.md) · `codex/member-i-replay` | `dashboard/` | 给 E 离线回放和三阶段核对记录 | E |
-| [J](docs/ai/J.md) · `codex/member-j-acceptance` | `tests/test_acceptance.py`、`docs/reproduction.md` | 给 A 独立复算结果和缺陷清单 | A |
+| [A](docs/ai/A.md) · `member-a-integration` | `peerdas/__main__.py`、配置模板、README、集成文档 | 给 F 正式检查函数，给全员版本表，给 J 交付包 | J |
+| [B](docs/ai/B.md) · `member-b-payload` | `publisher.py`、`experiments/payload.py` | 给 C、D 区块样例，给 H 载荷表 | H |
+| [C](docs/ai/C.md) · `member-c-codec` | `coding.py`、`experiments/recovery.py` | 给 B、D 编码接口，给 J 恢复证据 | B |
+| [D](docs/ai/D.md) · `member-d-verification` | `verify.py`、校验测试与说明 | 给 E、F 校验样例和失败预期 | F |
+| [E](docs/ai/E.md) · `member-e-network` | `network.py`、网络部署说明 | 给 A、F、I 服务状态和停机阶段 | A |
+| [F](docs/ai/F.md) · `member-f-sampler` | `sampler.py`、`experiments/batch.py` | 给 G、H、I 日志，给 H、J 批次索引 | H |
+| [G](docs/ai/G.md) · `member-g-strategy` | `strategy.py`、策略测试与说明 | 给 E、F 延时表，给 H 窗口对照 | F |
+| [H](docs/ai/H.md) · `member-h-analysis` | `analysis.py`、`experiments/probability.py`、`experiments/aggregate.py` | 给 I 指标定义，给 A、J 图表与复算命令 | J |
+| [I](docs/ai/I.md) · `member-i-replay` | `dashboard/` | 给 E 离线回放和三阶段核对记录 | E |
+| [J](docs/ai/J.md) · `member-j-acceptance` | `tests/test_acceptance.py`、`docs/reproduction.md` | 给 A 独立复算结果和缺陷清单 | A |
 
 表中省略目录的 Python 模块均在 `peerdas/` 下。`topology.py` 由 B、E 共同核对，A 协调公共入口、共享配置和接口文档的合并。只在任务需要时改共享文件，避免顺手重排其他模块。接口变动要同时给出生产端、消费端、最小输入输出、失败行为和回归测试。接收人未跟进时先保留旧接口。
 
