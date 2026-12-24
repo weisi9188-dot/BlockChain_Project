@@ -1,4 +1,4 @@
-"""G1 wait-policy tests (#36).
+"""G1/G2 wait-policy and delay tests (#36, #37).
 
 Run from the repository root:
     python -m unittest tests.test_strategy -v
@@ -10,7 +10,7 @@ rounds' slow_fraction values passed directly to the unit under test.
 """
 import unittest
 
-from peerdas.strategy import STRATEGIES, wait_ms
+from peerdas.strategy import STRATEGIES, delay_ms, wait_ms
 
 FIXED = ("50", "70", "100")
 
@@ -71,6 +71,44 @@ class G1StrategyTests(unittest.TestCase):
             for strategy in STRATEGIES:
                 with self.subTest(case=label, strategy=strategy):
                     self.assertEqual(wait_ms(strategy, history), expected[strategy])
+
+
+class G2AdaptiveWindowTests(unittest.TestCase):
+    def test_exactly_ten_percent_waits_100(self):
+        history = [1.0] * 2 + [0.0] * 18
+        self.assertEqual(wait_ms("adaptive", history), 100)
+
+    def test_above_ten_percent_waits_50(self):
+        history = [1.0] * 2 + [0.125] + [0.0] * 17
+        self.assertEqual(wait_ms("adaptive", history), 50)
+
+    def test_appending_20_zeros_evicts_old_records(self):
+        history = [1.0] * 2 + [0.125] + [0.0] * 17
+        self.assertEqual(wait_ms("adaptive", history), 50)
+        recovery = history + [0.0] * 20
+        self.assertEqual(len(recovery), 40)
+        self.assertEqual(wait_ms("adaptive", recovery), 100)
+
+    def test_window_keeps_only_last_20_rounds(self):
+        # All-time mean is 0.50 (> 0.10), but the last 20 rounds are all zero.
+        self.assertEqual(wait_ms("adaptive", [1.0] * 20), 50)
+        self.assertEqual(wait_ms("adaptive", [1.0] * 20 + [0.0] * 20), 100)
+
+
+class G2DelayTableTests(unittest.TestCase):
+    def test_fixed_seed_delay_table_for_mixed_repeats(self):
+        expected = {
+            (49, False): 62,
+            (49, True): 71,
+            (50, False): 43,
+            (50, True): 66,
+        }
+        for _ in range(2):
+            for (slot, backup), value in expected.items():
+                with self.subTest(slot=slot, backup=backup):
+                    self.assertEqual(
+                        delay_ms(101, "mixed", slot, 82, backup), value
+                    )
 
 
 if __name__ == "__main__":
