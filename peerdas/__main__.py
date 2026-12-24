@@ -81,6 +81,7 @@ def main():
         if cmd in ("publish", "health", "sample"):
             p.add_argument("--config", default="config.example.json")
         if cmd == "serve":
+            p.add_argument("--guarded", action="store_true", help="require an imported study policy for reader GETs")
             p.add_argument("peer", choices=PEERS)
             p.add_argument("--host", default="127.0.0.1")
             p.add_argument("--port", type=int)
@@ -93,7 +94,8 @@ def main():
             p.add_argument("--blobs", type=int, default=1)
             p.add_argument("--block-seed", type=int, default=7594)
         if cmd in ("demo", "sample"):
-            p.add_argument("--strategy", choices=STRATEGIES, default="adaptive")
+            p.add_argument("--strategy", choices=(*STRATEGIES, "ml"), default="adaptive")
+            p.add_argument("--model", help="frozen JSON tree for --strategy ml")
             p.add_argument("--scenario", choices=SCENARIOS, default="lan")
             p.add_argument("--rounds", type=int, default=1)
             p.add_argument("--deadline", type=int, default=180)
@@ -103,11 +105,14 @@ def main():
     args = parser.parse_args()
 
     def sample(peers):
+        from .ml_strategy import RiskModel
+        model = RiskModel(args.model) if args.model else None
         formal = args.command == "sample" and args.formal
         snapshot = check_ready(peers) if formal else None
         out = Path(args.out) / "logs" if formal else args.out
         path = run(peers, out, args.strategy, args.scenario, args.rounds,
-                   args.deadline, args.node_id, args.seed)
+                   args.deadline, args.node_id, args.seed, model=model,
+                   expected_block=snapshot["P0"]["block_id"] if formal else None)
         result = summarize(path)
         if formal:
             result["health_file"] = str(save_health(path, snapshot))
@@ -119,7 +124,7 @@ def main():
             sample(peers)
     elif args.command == "serve":
         port = args.port or 8900 + PEERS.index(args.peer)
-        with Store(args.peer, args.host, port) as server:
+        with Store(args.peer, args.host, port, guarded=args.guarded) as server:
             print(f"{args.peer} listening on {args.host}:{port}", flush=True)
             server.serve_forever()
     elif args.command == "summary":

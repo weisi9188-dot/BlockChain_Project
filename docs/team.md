@@ -1,3 +1,5 @@
+> **本轮执行更新**　现场任务与研究分工改用 [V2 四机手册](study.md)。以下原有分工保留用于追溯。C、D 不再安排真实纠删码、恢复或 KZG 开发。F、G、H、I 直接使用集成工具开展实验和分析。
+
 # PeerDAS 四机版十人开发分工
 
 **开发周期为五天。** 项目仓库 [BlockChain_Project](https://github.com/weisi9188-dot/BlockChain_Project)，[启动与实验命令](https://github.com/weisi9188-dot/BlockChain_Project/blob/main/README.md)。成员按 A–J 认领编号。四台常用电脑负责联调，另六人通过代码、测试样例与日志异步交接。

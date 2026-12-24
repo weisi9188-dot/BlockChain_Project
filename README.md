@@ -1,5 +1,18 @@
 # BlockChain_Project
 
+## 当前研究版本 · 许可链历史共享与机器学习智能选源
+
+**明天四机实验从 [新版操作单](docs/study.md) 开始。** M1 发布并采集历史，Fabric 两组织执行授权、读取与撤销，P0–P2 执行导入的权限，M4 用两个决策树选择数据来源和补取时间。KZG 与纠删码只做[理论介绍](docs/study-theory.md)，不安排真实恢复或证明实验。
+
+单机快速检查使用 Python 3.10+ 标准库。以下命令默认仅模拟授权，正式实验需要独立的 Fabric 授权导出。原版五策略数据与新版数据分开保留。
+
+```powershell
+python -m experiments.study run --out runs/study-demo --rounds 5 --limit 12
+python -m experiments.study report --out runs/study-demo
+```
+
+## 旧版入口和原始分工
+
 **PeerDAS 数据可用性采样与自适应补取实验** ｜ 区块链导论课程项目
 
 研究问题：对同一组 8 个目标列，节点应在何时向第二个保管方请求同一列？比较不同等待策略的按时取齐率、平均请求数和延迟。先用单机联调，再用 4 台笔记本测量实际 HTTP 取列过程。
@@ -37,6 +50,18 @@
 - 默认 `synthetic-v1` 为定长随机字节。每列包含每个模拟 Blob 的 2048 字节。清单包含按列号绑定的 SHA-256 摘要，假设提供清单的服务可信。区块标识是教学清单的摘要。
 - **尚未实现** 真实 Reed–Solomon 编码和恢复、KZG、以太坊共识及 Gossip。64 列是目标编码下的恢复门槛。目前不能用随机字节演示真实恢复。双副本、等待时间、单一采样客户端均为实验设置。
 - 目标列从节点 ID 得出，默认 7594 对应 `48,113,0,18,45,102,89,82`。更换数据来源时保持列号不变。采样通过表示本地目标按时全部通过校验，不能独立证明全网可重构。
+
+## 智能补取四机实验
+
+见 [四机操作、AI 训练与实验交接](docs/ai-four-machines.md)。原四策略可继续运行。指定冻结模型后，M4 增加决策树策略 `ml`，基于已结束轮次的主请求表现决定本轮补取等待时间。正式计划由 36 批扩展到 45 批，失败轮保留。实验报告可另做 [Fabric 审计验证](fabric/README.md)。
+
+下面是本机五策略短跑，已有模型时跳过第一条。结果在 `runs/ai-pilot/pilot-report/replay.html`，不计入四机结果。
+
+```powershell
+python -m experiments.train_model --out runs/model.json
+python -m experiments.batch --model runs/model.json --rounds 60 --limit 5 --out runs/ai-pilot
+python -m experiments.aggregate runs/ai-pilot --pilot
+```
 
 ## 快速开始
 

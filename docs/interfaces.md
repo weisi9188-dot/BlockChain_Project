@@ -1,5 +1,19 @@
 # PeerDAS 模块接口与实验数据约定
 
+## 新版智能选源接口
+
+以 [实验操作单](study.md) 的 V2 计划为准。下文 36 批与早期五策略版只用于复现旧实验。旧入口没有受控授权，不能接收新版样本。
+
+| 生产端 → 消费端 | 最小输入、产物与失败行为 |
+|---|---|
+| A → Fabric | `study prepare` 读取 1 Blob 三节点快照，以管理员身份采集 15 组各 10 轮历史。calibration.json 含组织、区块、读取凭据摘要、记录与校验值。记录为 [负轮号, 请求耗时毫秒, 校验通过]，缺节点、错轮号或未来记录拒收。 |
+| Fabric → A → 保管服务 | `share.py` 导出两组织一致的历史与四个策略版本。`PUT /policy` 仅接受实验发布者导入，绑定区块、读取凭据摘要、历史摘要、组织、版本、提供方和交易号。旧版本拒绝。GET /policy 仅返回运行版本和策略指纹。 |
+| A → F | ready.json 含普通历史、链上导出、策略、24 条 HTTP 探测和 4 轮授权轨迹。受控 GET 只允许发布者或已获授权的读取者访问对应服务，拒绝返回 403，非保管列 404，实验注入失败 503。 |
+| F → H、I、J | V2 每轮增加 study=2、plan_id、routes、scores。routes 的键为列号字符串，值为授权候选的有序列表。backup 表示请求次序。scores 为各节点预测的按时有效响应概率，risk 为整轮出现慢主请求的概率。重放检查计划、文件、历史、决策和请求来源。损坏或残缺批次不得入选。 |
+| H → A、J | study report 按计划自动区分试跑与正式，生成 9 个报表文件的摘要、离线回放与缺失清单。coverage.json 绑定原始日志摘要、模型、授权、代码及历史来源。 |
+
+回归命令为 `python -m unittest tests.test_study -v`。真实合约复测按操作单执行。KZG 与纠删码仅作理论介绍。
+
 [开发规范](../AGENTS.md) · [启动命令](../README.md) · [成员分工](team.md)
 
 **现有** 表示已核对基线 `27082f3` 的实现。**待实现** 表示负责人与调用方应共同遵循的交付格式，不能据此声称功能已完成。示例只用于对接，不能作为实验结果。以下编号为 GitHub 子 Issue。
@@ -98,6 +112,8 @@ E 记录采样前状态，F 从该批 JSONL 的第一条记录取完整 `run_id`
 <a name="sampling"></a>
 ## 4. 采样与策略
 
+**可选 AI 扩展** · M4 在 `run(..., strategy="ml", model=RiskModel(path))` 或 CLI `--strategy ml --model FILE` 中使用冻结树。未配对或复用训练、验证种子时拒绝。首轮等 100 ms，后续只读已结束轮次。各策略均记录 `decision_ms`，ML 增加 `model_id`（模型文件 SHA-256）、`risk`（首轮 null）、`risk_threshold`、`inference_ms`。原四种策略和默认值保留。F 采集，H、J 用同目录模型复算，I 查看回放。见[操作单](ai-four-machines.md)和[回归测试](../tests/test_ai_batch.py)。
+
 **现有** · [采样](../peerdas/sampler.py) · [策略](../peerdas/strategy.py)
 
 ```python
@@ -148,7 +164,7 @@ python -m peerdas summary $log.FullName
 <a name="batch"></a>
 ## 6. 批次索引与断点续跑
 
-**待实现** · F #34–35 写 `experiments/batch.py`，H #42 用 `experiments/aggregate.py` 读取，J #50–51 独立复核。以一次冻结版本的实验目录为单位，`index.jsonl` 每次运行一行，`logs/` 放逐轮文件，`health/` 放对应快照。相对路径从索引所在目录解析，使用斜杠，拒绝绝对路径和跳出目录的引用。现有 `demo` 或普通 `sample` 只生成日志，`sample --formal` 另存快照。三者都不自动生成索引。
+**集成版** · F #34–35 运行 [batch](../experiments/batch.py)，H #42 用 [aggregate](../experiments/aggregate.py) 读取，J #50–51 独立复核。每个目录的 `plan.json` 固定配置，`index.jsonl` 每次运行一行，`logs/` 放逐轮文件，`health/` 放对应快照。可选 `--model FILE` 增加第五种策略和 9 批，合计 45 批。索引增加 `model_id`，基线为 null，ML 必须与包内 `model.json` 的摘要一致。相对路径从索引所在目录解析，使用斜杠，拒绝绝对路径和跳出目录的引用。现有 `demo` 或普通 `sample` 只生成日志，`sample --formal` 另存快照。三者都不自动生成索引。
 
 下面为与第 3 节快照配套的**故障样例**。版本和标识符为占位值。这行不能纳入正式统计。
 
@@ -208,7 +224,7 @@ scenario,seed,slot,column,backup,delay_ms
 
 **现有** · `analysis.summarize(path)` 返回 `file, rounds, success_rate, requests_per_round, p95_capped_ms, bytes_per_round, last_missing`。`last_missing` 只指最后一轮。单文件函数检查轮号、编号与计划轮数，不能代替多文件复核。
 
-**待实现** · H 为每个入选的运行输出一行 `summary.csv`。
+**集成版** · H 为每个入选的运行输出一行 `summary.csv`。试跑明确加 `--pilot`，与正式汇总使用不同目录。缺组合写入 `coverage.json`，不补零。
 
 ```csv
 run_id,scenario,strategy,seed,rounds,success_rate,requests_per_round,p95_capped_ms,bytes_per_round
