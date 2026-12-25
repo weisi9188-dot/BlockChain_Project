@@ -2,7 +2,7 @@
 
 ## 当前研究版本 · 许可链历史共享与机器学习智能选源
 
-**明天四机实验从 [新版操作单](docs/study.md) 开始。** M1 发布并采集历史，Fabric 两组织执行授权、读取与撤销，P0–P2 执行导入的权限，M4 用两个决策树选择数据来源和补取时间。KZG 与纠删码只做[理论介绍](docs/study-theory.md)，不安排真实恢复或证明实验。
+**四机实验从 [V2 操作单](docs/study.md) 开始。** 本轮使用 [Tailscale 异地组网](docs/study.md#tailscale)。A、E、B、F 加入同一个 tailnet，用各自的 Tailscale IPv4 联调，无需连接同一 Wi-Fi。M1 发布并采集历史，Fabric 两组织执行授权、读取与撤销，P0–P2 执行导入的权限，M4 用两个决策树选择数据来源和补取时间。KZG 与纠删码只做[理论介绍](docs/study-theory.md)。
 
 单机快速检查使用 Python 3.10+ 标准库。以下命令默认仅模拟授权，正式实验需要独立的 Fabric 授权导出。原版五策略数据与新版数据分开保留。
 
@@ -12,6 +12,8 @@ python -m experiments.study report --out runs/study-demo
 ```
 
 ## 旧版入口和原始分工
+
+下文的物理局域网地址和旧版部署命令留作历史复现。V2 请按上方操作单启动三个带 `--guarded` 的服务。
 
 **PeerDAS 数据可用性采样与自适应补取实验** ｜ 区块链导论课程项目
 
