@@ -1,0 +1,16 @@
+﻿模型,特征,定义与计算,空历史/边界值,备注
+选源树,last_ms,"最近一条已结束观测的代价；x=end_ms-start_ms；verified 为 true 时取 min(x,600)，失败/未验证统一记 600",180,失败按 600 ms 的保守代价处理
+选源树,mean5_ms,最近至多 5 条已结束观测的上述代价均值,180,逐节点最近 20 条观测窗口内计算
+选源树,mean20_ms,最近至多 20 条已结束观测的上述代价均值,180,同上；用于 mean 策略升序排序
+选源树,trend_ms,mean5_ms - mean20_ms；正值表示近期变慢,0,最近窗口内计算
+选源树,on_time,最近至多 20 条观测中 verified 为 true 且 x<=180ms 的比例,0.5,标签同口径
+选源树,over_budget,最近至多 20 条观测中原始 x>180ms 的比例,0.5,使用原始耗时 x，不使用截断后的代价
+选源树,std_ms,最近至多 20 条观测截断代价的总体标准差,0,statistics.pstdev
+选源树,age,当前轮号 slot 减去最近一次观测所在轮号,30,无观测时为 30
+选源树,observations,最近窗口中的已结束观测条数,0,最多 20
+选源树,verified,最近至多 20 条观测中 verified 为 true 的比例（不论是否超时）,0.5,与 on_time 区别：不看耗时
+等待树,last,最近一轮已结束轮次的 slow_fraction,0,历史仅含已结束轮次
+等待树,mean5,"最近至多 5 轮 slow_fraction 的均值：sum(history[-5:])/min(len(history),5)",0,空历史由 features() 返回全 0
+等待树,mean20,"最近至多 20 轮 slow_fraction 的均值：sum(history[-20:])/min(len(history),20)",0,同上
+等待树,trend,mean5 - mean20,0,正值表示近期慢主请求比例上升
+等待树,标签,训练时由模拟主请求延时构造：该轮 8 列中至少一个首选延时>100ms 则 1 否则 0；不模拟 HTTP 失败,NA,与正式 slow_fraction 含失败/未校验的口径存在差异
