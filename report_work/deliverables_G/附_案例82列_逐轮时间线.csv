@@ -1,0 +1,5 @@
+﻿slot,log_line,scores_p0,scores_p1,scores_p2,route_col82,event_role,peer,backup,start_ms,end_ms,delay_ms,verified,error,col82_arrival_ms,wait_ms,decision_ms,elapsed_ms,requests,slow_fraction,success
+24,25,0.853073463,0.757575758,0.911355311,P2 > P1,primary,P2,false,1.272,49.270,29,true,,49.270,70,0.845,63.147,8,0.0,true
+25,26,0.853073463,0.757575758,0.853073463,P2 > P1,primary,P2,false,1.356,297.856,237,false,http_503,144.742,70,0.742,149.807,11,0.375,true
+25,26,0.853073463,0.757575758,0.853073463,P2 > P1,backup,P1,true,85.330,144.742,42,true,,144.742,70,0.742,149.807,11,0.375,true
+26,27,0.757575758,0.911355311,0.423580786,P1 > P2,primary,P1,false,0.916,55.491,34,true,,55.491,70,0.555,55.553,8,0.0,true

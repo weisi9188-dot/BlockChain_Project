@@ -1,0 +1,13 @@
+﻿策略,选源顺序,5%探索,等待规则,首轮等待ms,选源/等待历史初始化,全场景取齐率%,平均请求/轮,决策耗时均值ms,计入决策后取齐率%,wait50轮数(共1500),来源
+50,保管方顺序（holders(c) ∩ allowed）,否,固定 50 ms,50,空历史,79.0,13.9493333,0.1198,79.0,1500,peerdas/selection.py; peerdas/strategy.py; runs/v2-analysis/strategies.csv
+70,保管方顺序（holders(c) ∩ allowed）,否,固定 70 ms,70,空历史,73.0,12.664,0.1201,73.0,0,同上
+100,保管方顺序（holders(c) ∩ allowed）,否,固定 100 ms,100,空历史,53.4,11.108,0.1215,53.2,0,同上
+adaptive,保管方顺序（holders(c) ∩ allowed）,否,历史最近至多20轮 slow_fraction 均值>0.10→50ms，否则100ms（含空历史→100ms）,100,空历史,76.9333,13.6887,0.1103,76.9333,1136,peerdas/strategy.py wait_ms; 同表
+ml,保管方顺序（holders(c) ∩ allowed）,否,等待树：首轮100ms；此后 risk>=0.15→50ms，否则100ms,100,空历史，逐轮追加 slow_fraction/节点观测,78.0,13.6253,0.1182,78.0,1164,peerdas/ml_strategy.py; experiments/study_core.py
+random,每列用 Random 随机打乱候选,否,等待树：首轮100ms；此后 risk>=0.15→50ms，否则100ms,100,空历史，逐轮追加,72.8,13.5773,0.1435,72.7333,1137,peerdas/selection.py; experiments/study_core.py
+mean,按 mean20_ms 升序（越小越优先）,是：排序后按 explore:{seed}:{slot}:{c} 的 0.05 概率反转两个候选,等待树：首轮100ms；此后 risk>=0.15→50ms，否则100ms,100,空历史，逐轮追加,79.7333,13.2727,0.6245,79.6,1140,peerdas/selection.py; experiments/study_core.py
+joint,选源树按时有效比例降序（高者优先）,是：排序后按 explore:{seed}:{slot}:{c} 的 0.05 概率反转两个候选,等待树：首轮100ms；此后 risk>=0.15→50ms，否则100ms,100,空历史，逐轮追加,80.4,13.3107,0.7088,80.2,1184,peerdas/selection.py; peerdas/ml_strategy.py; experiments/study_core.py
+no_memory,选源树降序；因观测永不追加，特征恒为默认值、分数相同,是：仍执行 0.05 概率反转,恒为100ms（learn 跳过 slow_fraction 与节点观测，history 始终为空）,100,空历史，且永不追加,53.3333,11.1727,0.1449,53.2667,0,experiments/study_core.py Decision.learn
+shared,选源树按时有效比例降序,是：排序后按 explore:{seed}:{slot}:{c} 的 0.05 概率反转两个候选,等待树：首轮100ms；此后 risk>=0.15→50ms，否则100ms,100,"选源节点历史从 bundle[""ordinary""][""records""] 拷贝热启动；等待 history 仍为空，逐轮追加",80.6667,13.3133,0.6993,80.5333,1177,experiments/study_core.py Decision.__init__
+ledger,选源树按时有效比例降序,是：排序后按 explore:{seed}:{slot}:{c} 的 0.05 概率反转两个候选,等待树：首轮100ms；此后 risk>=0.15→50ms，否则100ms,100,"选源节点历史从 bundle[""history""][""records""] 拷贝热启动（链上历史账本）；等待 history 仍为空，逐轮追加",82.1333,13.3873,0.7027,82.0667,1186,experiments/study_core.py Decision.__init__
+rank70,选源树按时有效比例降序,是：排序后按 explore:{seed}:{slot}:{c} 的 0.05 概率反转两个候选,固定 70 ms（不做等待树推理；risk 字段为 null）,70,空历史，逐轮追加,80.2,11.5647,0.6718,80.1333,0,peerdas/selection.py; experiments/study_core.py
