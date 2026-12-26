@@ -1,0 +1,127 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="ch5-flow" name="第5章 组合决策流程图">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="1500">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="A" vertex="1" parent="1" value="每轮开始前，按批次权限快照过滤各列的保管方" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#173753;strokeColor=#173753;fontColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="240" y="25" width="720" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="B" vertex="1" parent="1" value="无候选则记缺列，单候选仅发首选请求&lt;br/&gt;双候选按策略确定优先顺序" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#173753;strokeColor=#173753;fontColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="160" y="130" width="880" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="C1" vertex="1" parent="1" value="固定顺序&lt;br/&gt;50、70、100、adaptive、ml&lt;br/&gt;沿用保管方顺序" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#e5f4f1;strokeColor=#21746d;fontColor=#133d39;strokeWidth=1.5;">
+          <mxGeometry x="25" y="245" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C2" vertex="1" parent="1" value="随机顺序&lt;br/&gt;random&lt;br/&gt;按种子、轮号、列号打乱" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#e5f4f1;strokeColor=#21746d;fontColor=#133d39;strokeWidth=1.5;">
+          <mxGeometry x="315" y="245" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C3" vertex="1" parent="1" value="均值排序&lt;br/&gt;mean&lt;br/&gt;按近 20 条平均代价升序" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#e5f4f1;strokeColor=#21746d;fontColor=#133d39;strokeWidth=1.5;">
+          <mxGeometry x="605" y="245" width="270" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="C4" vertex="1" parent="1" value="选源树评分降序&lt;br/&gt;joint、rank70、no_memory&lt;br/&gt;shared、ledger&lt;br/&gt;10 维输入，前 4 维参与分裂" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#e5f4f1;strokeColor=#21746d;fontColor=#133d39;strokeWidth=1.5;">
+          <mxGeometry x="895" y="245" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="D" vertex="1" parent="1" value="仅均值和树排序对双候选执行 5% 顺序反转" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#e5f4f1;strokeColor=#21746d;fontColor=#133d39;strokeWidth=1.5;">
+          <mxGeometry x="610" y="406" width="555" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="E" vertex="1" parent="1" value="确定各列路由后，独立按策略设置本轮等待上限" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#173753;strokeColor=#173753;fontColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="110" y="520" width="980" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="F1" vertex="1" parent="1" value="固定等待&lt;br/&gt;50、70、100 分别取同名毫秒数&lt;br/&gt;rank70 固定 70 ms" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#eaf2fe;strokeColor=#426a99;fontColor=#1d395b;strokeWidth=1.5;">
+          <mxGeometry x="25" y="625" width="360" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="F2" vertex="1" parent="1" value="自适应规则 adaptive&lt;br/&gt;近 20 轮慢首选比例均值大于 10%&lt;br/&gt;等 50 ms，否则等 100 ms&lt;br/&gt;空历史等 100 ms" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#eaf2fe;strokeColor=#426a99;fontColor=#1d395b;strokeWidth=1.5;">
+          <mxGeometry x="420" y="625" width="360" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="F3" vertex="1" parent="1" value="ml、random、mean、joint、shared、&lt;br/&gt;ledger、no_memory&lt;br/&gt;空历史等 100 ms，否则用等待树&lt;br/&gt;风险 ≥ 15% 等 50 ms，否则等 100 ms&lt;br/&gt;no_memory 的历史始终为空" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#eaf2fe;strokeColor=#426a99;fontColor=#1d395b;strokeWidth=1.5;">
+          <mxGeometry x="815" y="625" width="360" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="G" vertex="1" parent="1" value="记录采样起点，向有候选的列并发发出首选请求&lt;br/&gt;全部首选完成或达到等待上限后逐列检查" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#173753;strokeColor=#173753;fontColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="185" y="815" width="830" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="H" vertex="1" parent="1" value="首选尚未完成或校验失败，且轮内仍有预算并有第二个合法来源？" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#fff3e6;strokeColor=#b35d23;fontColor=#6c3619;strokeWidth=1.5;">
+          <mxGeometry x="160" y="935" width="880" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="I1" vertex="1" parent="1" value="是，向第二个来源补取一次" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#fff3e6;strokeColor=#b35d23;fontColor=#6c3619;strokeWidth=1.5;">
+          <mxGeometry x="135" y="1055" width="425" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="I2" vertex="1" parent="1" value="否，跳过补取" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#fff3e6;strokeColor=#b35d23;fontColor=#6c3619;strokeWidth=1.5;">
+          <mxGeometry x="640" y="1055" width="425" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="J" vertex="1" parent="1" value="收集所有事件，按结束时刻取各列轮内 180 ms 以内的首个有效响应&lt;br/&gt;8 列取齐才算成功，迟到、失败和重复请求均计入成本" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#173753;strokeColor=#173753;fontColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="135" y="1160" width="930" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="K" vertex="1" parent="1" value="轮末按完成顺序更新节点观测，追加本轮慢首选比例，再进入下一轮&lt;br/&gt;no_memory 跳过两类更新" style="rounded=1;arcSize=14;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=6;fontSize=16;fontFamily=Microsoft YaHei;fillColor=#173753;strokeColor=#173753;fontColor=#ffffff;strokeWidth=1.5;">
+          <mxGeometry x="135" y="1290" width="930" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="edge1" edge="1" parent="1" source="A" target="B" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="1" source="B" target="C1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.04;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="B" target="C2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.33;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="B" target="C3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.66;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="B" target="C4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.96;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="C1" target="E" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.051;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="1" source="C2" target="E" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.347;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="C3" target="D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.234;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="C4" target="D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.766;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="D" target="E" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.793;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" edge="1" parent="1" source="E" target="F1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.097;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" edge="1" parent="1" source="F1" target="G" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.04;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge13" edge="1" parent="1" source="E" target="F2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge14" edge="1" parent="1" source="F2" target="G" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge15" edge="1" parent="1" source="E" target="F3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.903;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge16" edge="1" parent="1" source="F3" target="G" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.96;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge17" edge="1" parent="1" source="G" target="H" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge18" edge="1" parent="1" source="H" target="I1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.213;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge19" edge="1" parent="1" source="H" target="I2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.787;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge20" edge="1" parent="1" source="I1" target="J" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.229;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge21" edge="1" parent="1" source="I2" target="J" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.771;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge22" edge="1" parent="1" source="J" target="K" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#567084;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
