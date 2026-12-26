@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="565" viewBox="0 0 1200 565"><rect width="100%" height="100%" fill="white"/>
+<rect x="10" y="210" width="300" height="110" rx="8" stroke="#173653" stroke-width="2" fill="#EDF3FA"/>
+<text x="160.0" y="254.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#173653">M1  发布与校准</text>
+<text x="160.0" y="297.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">分发列并采集历史</text>
+<rect x="450" y="210" width="300" height="110" rx="8" stroke="#173653" stroke-width="2" fill="#EDF3FA"/>
+<text x="600.0" y="254.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#173653">P0、P1、P2</text>
+<text x="600.0" y="297.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">存储列与核验凭据</text>
+<rect x="890" y="210" width="300" height="110" rx="8" stroke="#173653" stroke-width="2" fill="#EDF3FA"/>
+<text x="1040.0" y="254.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#173653">M4  采样器</text>
+<text x="1040.0" y="297.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">过滤、选源与校验</text>
+<rect x="10" y="10" width="300" height="110" rx="8" stroke="#00746F" stroke-width="2" fill="#E5F5F1"/>
+<text x="160.0" y="54.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#00746F">历史授权账本</text>
+<text x="160.0" y="97.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">M1 双组织 Fabric</text>
+<rect x="450" y="10" width="300" height="110" rx="8" stroke="#00746F" stroke-width="2" fill="#E5F5F1"/>
+<text x="600.0" y="54.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#00746F">四版权限快照</text>
+<text x="600.0" y="97.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">M1 核对并导入</text>
+<rect x="890" y="10" width="300" height="110" rx="8" stroke="#00746F" stroke-width="2" fill="#E5F5F1"/>
+<text x="1040.0" y="54.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#00746F">运行输入</text>
+<text x="1040.0" y="97.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">授权历史与最终策略</text>
+<polyline points="160.0,210.0 160.0,120.0" stroke="#00746F" stroke-width="4" stroke-dasharray="14 10"/>
+<polygon points="160.0,120.0 170.0,138.0 150.0,138.0" fill="#00746F"/>
+<polyline points="310.0,65.0 450.0,65.0" stroke="#00746F" stroke-width="4" stroke-dasharray="14 10"/>
+<polygon points="450.0,65.0 432.0,75.0 432.0,55.0" fill="#00746F"/>
+<polyline points="750.0,65.0 890.0,65.0" stroke="#00746F" stroke-width="4" stroke-dasharray="14 10"/>
+<polygon points="890.0,65.0 872.0,75.0 872.0,55.0" fill="#00746F"/>
+<polyline points="600.0,120.0 600.0,210.0" stroke="#00746F" stroke-width="4" stroke-dasharray="14 10"/>
+<polygon points="600.0,210.0 590.0,192.0 610.0,192.0" fill="#00746F"/>
+<polyline points="1040.0,120.0 1040.0,210.0" stroke="#00746F" stroke-width="4" stroke-dasharray="14 10"/>
+<polygon points="1040.0,210.0 1030.0,192.0 1050.0,192.0" fill="#00746F"/>
+<polyline points="310.0,265.0 450.0,265.0" stroke="#173653" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="450.0,265.0 432.0,275.0 432.0,255.0" fill="#173653"/>
+<text x="380" y="246.75" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#173653">发布</text>
+<polyline points="890.0,243.0 750.0,243.0" stroke="#173653" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="750.0,243.0 768.0,233.0 768.0,253.0" fill="#173653"/>
+<polyline points="750.0,298.0 890.0,298.0" stroke="#173653" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="890.0,298.0 872.0,308.0 872.0,288.0" fill="#173653"/>
+<text x="820" y="224.75" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#173653">请求</text>
+<text x="820" y="339.75" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#173653">列响应</text>
+<rect x="890" y="402" width="300" height="110" rx="8" stroke="#A34B1C" stroke-width="2" fill="#FFF2E8"/>
+<text x="1040.0" y="446.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#A34B1C">逐轮日志</text>
+<text x="1040.0" y="489.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">请求事件与结果</text>
+<rect x="450" y="402" width="300" height="110" rx="8" stroke="#A34B1C" stroke-width="2" fill="#FFF2E8"/>
+<text x="600.0" y="446.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#A34B1C">报表与证据</text>
+<text x="600.0" y="489.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">覆盖报告及 8 份 CSV</text>
+<rect x="10" y="402" width="300" height="110" rx="8" stroke="#A34B1C" stroke-width="2" fill="#FFF2E8"/>
+<text x="160.0" y="446.2" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="700" fill="#A34B1C">审计账本</text>
+<text x="160.0" y="489.45" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="27" font-weight="400" fill="#173653">M1 双组织核对回执</text>
+<polyline points="1040.0,320.0 1040.0,402.0" stroke="#A34B1C" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="1040.0,402.0 1030.0,384.0 1050.0,384.0" fill="#A34B1C"/>
+<polyline points="890.0,457.0 750.0,457.0" stroke="#A34B1C" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="750.0,457.0 768.0,447.0 768.0,467.0" fill="#A34B1C"/>
+<polyline points="450.0,457.0 310.0,457.0" stroke="#A34B1C" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="310.0,457.0 328.0,447.0 328.0,467.0" fill="#A34B1C"/>
+<polyline points="60.0,543.0 140.0,543.0" stroke="#00746F" stroke-width="4" stroke-dasharray="14 10"/>
+<polygon points="140.0,543.0 122.0,553.0 122.0,533.0" fill="#00746F"/>
+<text x="250" y="552.1" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#00746F">历史与权限</text>
+<polyline points="470.0,543.0 550.0,543.0" stroke="#173653" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="550.0,543.0 532.0,553.0 532.0,533.0" fill="#173653"/>
+<text x="660" y="552.1" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#173653">列数据与请求</text>
+<polyline points="875.0,543.0 955.0,543.0" stroke="#A34B1C" stroke-width="4" stroke-dasharray="none"/>
+<polygon points="955.0,543.0 937.0,553.0 937.0,533.0" fill="#A34B1C"/>
+<text x="1065" y="552.1" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#A34B1C">记录与审计</text>
+</svg>
