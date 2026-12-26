@@ -1,0 +1,17 @@
+{
+  "channel": "sampling",
+  "dataset": "9b5b5616…98bd07",
+  "evidence_sha256": "3a61a30d…5dcbc6",
+  "audit_tx": "ddc4ab37…395f61",
+  "organizations": [
+    "Org1MSP",
+    "Org2MSP"
+  ],
+  "unauthorized_grant": "denied",
+  "before_grant": "denied",
+  "after_grant": "recorded",
+  "after_revoke": "denied",
+  "same_receipt": true,
+  "environment": "single-host ephemeral Fabric only",
+  "note": "仅供展示，标识已截短。完整值见正式发布包。"
+}
