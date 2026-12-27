@@ -13,8 +13,8 @@
 | [c-correlation-summary.csv](c-correlation-summary.csv) | 上述三种固定策略逐策略汇总 | 检查等待上限是否改变现象 |
 | [c-correlation-by-peer.csv](c-correlation-by-peer.csv) | 固定策略合并后的分节点汇总 | 比较同一节点的历史持续性 |
 | [c-correlation-injected.csv](c-correlation-injected.csv) | 冻结注入轨迹的档位计数与相邻轮相关参照 | 区分人为状态持续性和真实波动 |
-| [experiments/correlation.py](../experiments/correlation.py) | 标准库复算脚本 | 核对参数、生成四张表 |
-| [tests/test_correlation.py](../tests/test_correlation.py) | 14 项回归测试 | 验证统计口径和场景边界 |
+| [analysis/correlation.py](../analysis/correlation.py) | 标准库复算脚本 | 核对参数、生成四张表 |
+| [tests/test_correlation.py](../tests/test_correlation.py) | 回归测试 | 验证统计口径和场景边界 |
 
 数据来自 [V2 正式实验发布页](https://github.com/weisi9188-dot/BlockChain_Project/releases/tag/v2-field-data-1) 的 `PeerDAS-V2-analysis.zip`。该 ZIP 的 SHA-256 为：
 
@@ -22,7 +22,7 @@
 b21b5ce829db2437e086c6d9d3a4ab4840feee777d6565d87ef33d6e7dbfac69
 ```
 
-解压包内 `SHA256SUMS.txt` 所列 32 个文件已逐一通过本地摘要校验，错配数为 0。本文直接读取、未改写的原始文件为 `runs/field-v2/report/correlation.csv`，其 SHA-256 为：
+解压包内 `SHA256SUMS.txt` 所列 35 个文件已逐一通过本地摘要校验，错配数为 0。本文直接读取、未改写的原始文件为 `runs/field-v2/report/correlation.csv`，其 SHA-256 为：
 
 ```text
 fcec757d4b0caf2dcd2f5fbb8d705e3394026badce946c5b90046c495890c6a5
@@ -76,7 +76,7 @@ fcec757d4b0caf2dcd2f5fbb8d705e3394026badce946c5b90046c495890c6a5
 | 节点初始校准 | 每个场景、种子、节点在第 -10 至 -1 轮的 10 次观测，共 450 条 | 早于正式第 0 轮，不计入 18,000 轮 |
 | 正式批次 | 5 场景 × 12 策略 × 3 种子 × 100 轮 | 180 批，18,000 轮 |
 
-等待树阈值 0.15 与模型文件一致。正式期模型参数固定，但已观测历史逐轮更新。训练与校准样本为模拟轨迹，不能混入正式成功率分母。
+等待树阈值 0.15 与模型文件一致。正式期模型参数固定，但已观测历史逐轮更新。训练使用模拟轨迹。M1 按预设轨迹通过 HTTP 采集校准观测，每批共享策略只读取对应场景和种子的 30 条记录。训练和校准均不计入正式成功率分母。
 
 ## 4. 主要结果
 
@@ -96,7 +96,7 @@ fcec757d4b0caf2dcd2f5fbb8d705e3394026badce946c5b90046c495890c6a5
 2. **shock：异常窗口带来较强持续性，但批次间差异更大。** 总体均值 0.6658，22/27 行绝对值大于 0.2。状态在异常窗口内保持不变，窗口切换是非平稳变化；未发生突变的节点序列又可能只有微小波动，因此应结合节点和窗口读表，不能只引用总均值。
 3. **iid：相邻轮记忆较弱。** 均值 0.0894，范围 -0.0629–0.2717。每轮独立重抽状态使历史可预测性有限；有限样本下的非零值以及共享机器、链路的自然波动并不意味着注入了真实轮间记忆。
 4. **heterogeneous：节点间长期差异应与时序记忆分开。** 单节点档位全程不变，中点参照为 `NA`；实测均值为 0.0445。换言之，节点异质性可让历史均值区分来源，却不要求相邻轮耗时具有正相关。G 解释均值法表现时，应把“空间差异”与“时间持续性”分开。
-5. **lan：自然网络仍有弱至中等的正相关。** 均值 0.1510，部分组合达到 0.35 左右，但并不稳定。无主动注入不代表每次请求独立，也不代表历史选源总有收益；第 6.2 节还需要 H 的主对照结果。
+5. **lan：自然网络仍有弱至中等的正相关。** 均值 0.1510，部分组合达到 0.35 左右，但并不稳定。无主动注入不代表每次请求独立，也不代表历史选源总有收益；主对照结果见报告第 7.2 节。
 
 逐策略数字见 [c-correlation-summary.csv](c-correlation-summary.csv)，逐节点数字见 [c-correlation-by-peer.csv](c-correlation-by-peer.csv)。
 
@@ -105,7 +105,7 @@ fcec757d4b0caf2dcd2f5fbb8d705e3394026badce946c5b90046c495890c6a5
 固定策略每轮、每个节点都有首选观测，因此每行都有 99 个相邻对。选源策略会更换来源，同一节点在相邻两轮不一定都有观测：
 
 - `rank70` 的相邻对数范围为 2–99，中位数 66；`joint` 为 1–99，中位数 69；`mean` 为 1–99，中位数 67；`ledger` 为 1–99，中位数 63；`shared` 为 1–99，中位数 65。
-- 这五类策略合计有 17 行少于 20 对；全表另有 4 行为 `NA`，均位于 `heterogeneous / seed 303 / P2`，相邻对数均为 1，分别属于 `joint`、`ledger`、`mean`、`shared`。
+- 这五类策略合计有 17 行少于 20 对，其中 4 行为 `NA`，均位于 `heterogeneous / seed 303 / P2`，相邻对数均为 1，分别属于 `joint`、`ledger`、`mean`、`shared`。
 - `heterogeneous / rank70 / seed 303 / P2` 的 `lag1=-1` 只有 2 对支持，不能当成稳定负相关。
 
 选源之间观测节点与对应列的组成不同，因此不能把不同策略的 `lag1` 差直接解释成模型造成的相关变化。需要策略层结论时，应先按完整配对核对成功率、请求成本和样本量，不能只取相关系数较大的组合。
@@ -142,9 +142,11 @@ fcec757d4b0caf2dcd2f5fbb8d705e3394026badce946c5b90046c495890c6a5
 
 ```powershell
 $data = "D:\实验数据\PeerDAS-V2-analysis"
-python -m experiments.correlation --report "$data/runs/field-v2/report" `
+python -m analysis.correlation --report "$data/runs/field-v2/report" `
   --out "runs/c-correlation-$(Get-Date -Format yyyyMMdd)"
 python -m unittest tests.test_correlation -v
 ```
+
+脚本在汇总前核对 540 个组合、相邻对数、相关系数及计划和模型参数。缺失、重复、未知组合或参数不符时返回非零退出码，不生成结果表。独立的 `analysis/` 目录不改变 V2 正式采集程序的软件指纹。
 
 不带 `--out` 时只打印结果，不写表；指定输出目录中已有同名文件时以独占方式创建并报错，不覆盖原始证据或前次分析。当前文档中的四张 CSV 已复制到 `docs/`，便于 G、H 直接引用。
