@@ -1,0 +1,5 @@
+﻿pair,strategy,common,median_injected_ms,median_observed_ms,on_time
+70 / rank70,70,311,39,439.601,17
+70 / rank70,rank70,311,39,69.045,277
+shared / ledger,shared,336,39.0,101.83215,269
+shared / ledger,ledger,336,39.0,77.57415,289
